@@ -38,7 +38,8 @@ fn main() -> Result<(), Box<dyn Error>> {
                     * (a as f64 / u8::MAX as f64);
                 luminance_sum += luminance;
             }
-            let luminance = ((luminance_sum / pixels_in_quadrant.len() as f64) * 16. / 255.) as u8;
+            let luminance = (luminance_sum / pixels_in_quadrant.len() as f64).round();
+            let luminance = (luminance * 16. / 255.) as u8;
 
             for delta_x in 0..(input.width() - x_quadrant * DITHER_QUAD_SIZE).clamp(0, 4) {
                 for delta_y in 0..(input.height() - y_quadrant * DITHER_QUAD_SIZE).clamp(0, 4) {
